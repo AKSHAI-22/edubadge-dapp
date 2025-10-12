@@ -1,14 +1,51 @@
 {
-  "name": "final-1",
+  "name": "ncvet-blockchain-certificate-platform",
   "version": "1.0.0",
+  "description": "NCVET Blockchain Certificate Platform for Smart India Hackathon",
+  "main": "index.js",
+  "scripts": {
+    "dev:admin": "cd admin-website && npm run dev",
+    "dev:issuer": "cd issuer-website && npm run dev",
+    "dev:verify": "cd verification-website && npm run dev",
+    "dev:learner": "cd learner-portal && npm run dev",
+    "dev:api": "cd api-services && npm run dev",
+    "dev:all": "concurrently \"npm run dev:admin\" \"npm run dev:issuer\" \"npm run dev:verify\" \"npm run dev:learner\" \"npm run dev:api\"",
+    "build:admin": "cd admin-website && npm run build",
+    "build:issuer": "cd issuer-website && npm run build",
+    "build:verify": "cd verification-website && npm run build",
+    "build:learner": "cd learner-portal && npm run build",
+    "build:api": "cd api-services && npm run build",
+    "build:all": "npm run build:admin && npm run build:issuer && npm run build:verify && npm run build:learner && npm run build:api",
+    "test:contracts": "npx hardhat test",
+    "test:admin": "cd admin-website && npm test",
+    "test:issuer": "cd issuer-website && npm test",
+    "test:verify": "cd verification-website && npm test",
+    "test:learner": "cd learner-portal && npm test",
+    "test:api": "cd api-services && npm test",
+    "test:all": "npm run test:contracts && npm run test:admin && npm run test:issuer && npm run test:verify && npm run test:learner && npm run test:api",
+    "compile": "npx hardhat compile",
+    "deploy:sepolia": "npx hardhat run scripts/deploy.js --network sepolia",
+    "deploy:mainnet": "npx hardhat run scripts/deploy.js --network mainnet",
+    "verify:sepolia": "npx hardhat verify --network sepolia",
+    "verify:mainnet": "npx hardhat verify --network mainnet",
+    "install:all": "npm install && cd admin-website && npm install && cd ../issuer-website && npm install && cd ../verification-website && npm install && cd ../learner-portal && npm install && cd ../api-services && npm install",
+    "clean": "rm -rf node_modules admin-website/node_modules issuer-website/node_modules verification-website/node_modules learner-portal/node_modules api-services/node_modules",
+    "lint": "eslint . --ext .js,.jsx,.ts,.tsx",
+    "lint:fix": "eslint . --ext .js,.jsx,.ts,.tsx --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
   "devDependencies": {
     "@nomicfoundation/hardhat-toolbox": "^6.1.0",
     "@typechain/ethers-v6": "^0.5.1",
     "@typechain/hardhat": "^9.1.0",
     "chai": "^4.3.7",
+    "concurrently": "^8.2.2",
+    "eslint": "^8.53.0",
     "forge-std": "^1.1.2",
     "hardhat": "^2.26.3",
     "mocha": "^11.7.1",
+    "prettier": "^3.1.0",
     "ts-node": "^10.9.2",
     "typescript": "~5.8.0"
   },
@@ -16,5 +53,25 @@
     "@openzeppelin/contracts": "^5.4.0",
     "dotenv": "^17.2.1",
     "ethers": "^6.15.0"
-  }
+  },
+  "keywords": [
+    "blockchain",
+    "ncvet",
+    "certificates",
+    "smart-contracts",
+    "ethereum",
+    "vocational-education",
+    "digital-credentials",
+    "smart-india-hackathon"
+  ],
+  "author": "NCVET Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ncvet/blockchain-certificate-platform.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ncvet/blockchain-certificate-platform/issues"
+  },
+  "homepage": "https://github.com/ncvet/blockchain-certificate-platform#readme"
 }
